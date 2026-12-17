@@ -9,7 +9,7 @@ import { site } from '../../config/site';
 export function getStaticPaths() {
   return services.map((service) => ({
     params: { slug: service.slug },
-    props: { service },
+    props: { service }
   }));
 }
 
@@ -24,13 +24,7 @@ const schemas: Record<string, unknown>[] = [
     description: service.metaDescription,
     provider: { '@id': `${site.url}/#business` },
     areaServed: { '@type': 'AdministrativeArea', name: 'Central Phoenix, AZ' },
-    url: new URL(`/services/${service.slug}/`, site.url).href,
-    offers: {
-      '@type': 'Offer',
-      price: String(service.price),
-      priceCurrency: 'USD',
-      url: new URL('/pricing/', site.url).href,
-    },
+    url: new URL(`/services/${service.slug}/`, site.url).href
   },
   {
     '@context': 'https://schema.org',
@@ -38,9 +32,9 @@ const schemas: Record<string, unknown>[] = [
     mainEntity: service.faq.map((item) => ({
       '@type': 'Question',
       name: item.q,
-      acceptedAnswer: { '@type': 'Answer', text: item.a },
-    })),
-  },
+      acceptedAnswer: { '@type': 'Answer', text: item.a }
+    }))
+  }
 ];
 
 const related = service.related.map((slug) => getService(slug)!).filter(Boolean);
@@ -56,7 +50,7 @@ const related = service.related.map((slug) => getService(slug)!).filter(Boolean)
   <Breadcrumbs
     items={[
       { name: 'Services', path: '/services/' },
-      { name: service.name, path: `/services/${service.slug}/` },
+      { name: service.name, path: `/services/${service.slug}/` }
     ]}
   />
 

@@ -13,13 +13,13 @@ const schema = {
     '@type': 'ListItem',
     position: index + 1,
     item: {
-      '@type': 'Offer',
+      "@type": "Thing",
       name: service.name,
       price: String(service.price),
       priceCurrency: 'USD',
-      url: new URL(`/services/${service.slug}/`, 'https://cenphowax.com').href,
-    },
-  })),
+      url: new URL(`/services/${service.slug}/`, 'https://cenphowax.com').href
+    }
+  }))
 };
 ---
 
